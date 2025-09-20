@@ -24,6 +24,7 @@ with open('config.json', 'r', encoding='utf-8') as f:
     config = json.load(f)
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # สร้างโฟลเดอร์ templates ถ้ายังไม่มี
 if not os.path.exists('templates'):

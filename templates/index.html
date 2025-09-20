@@ -3,608 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <title>Chatbot</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background: linear-gradient(135deg, #0d47a1 0%, #90caf9 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container { 
-            display: flex; 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            gap: 25px;
-            height: calc(100vh - 40px);
-        }
-        
-        #chatbox {
-            flex-basis: 60%;
-            max-width: 60%;
-            min-width: 0;
-            background: linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%);
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(13, 71, 161, 0.15);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            border: 2px solid #1976d2;
-        }
-        
-        #context-panel {
-            flex-basis: 40%;
-            max-width: 40%;
-            min-width: 320px;
-            height: 60vh;
-            max-height: 60vh;
-            min-height: 400px;
-            background: linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%);
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(13, 71, 161, 0.15);
-            padding: 25px;
-            border: 2px solid #1976d2;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-        }
-
-        #context-panel > * {
-            flex-shrink: 0;
-        }
-
-        #financial-tables {
-            max-height: 180px;
-            overflow: auto;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            border: 1px solid #bbdefb;
-            background: #fff;
-            padding: 4px;
-        }
-
-        #context-input {
-            width: 100%;
-            height: 120px;
-            margin-bottom: 15px;
-            resize: vertical;
-            padding: 15px;
-            border: 2px solid #1976d2;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            font-family: inherit;
-            transition: all 0.3s ease;
-            overflow-y: auto;
-        }
-        
-        h2, h3 {
-            color: #0d47a1;
-            margin-bottom: 20px;
-            text-align: center;
-            font-weight: 600;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.08);
-        }
-        
-        #messages { 
-            flex: 1;
-            min-height: 300px; 
-            margin-bottom: 20px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 10px;
-            border: 1px solid #1976d2;
-            overflow-y: auto;
-            max-height: 500px;
-        }
-        
-        .msg { 
-            margin: 12px 0; 
-            padding: 12px 16px;
-            border-radius: 12px;
-            max-width: 80%;
-            word-wrap: break-word;
-            animation: fadeIn 0.3s ease-in;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .user { 
-            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
-            color: white;
-            margin-left: auto;
-            box-shadow: 0 2px 8px rgba(13, 71, 161, 0.18);
-        }
-        
-        .bot { 
-            background: linear-gradient(135deg, #90caf9 0%, #e3f2fd 100%);
-            color: #0d47a1;
-            margin-right: auto;
-            box-shadow: 0 2px 8px rgba(13, 71, 161, 0.10);
-        }
-        
-        .typing-dots {
-            display: inline-block;
-            animation: typing 1.5s infinite;
-        }
-        
-        @keyframes typing {
-            0%, 20% { content: "กำลังพิมพ์."; }
-            40% { content: "กำลังพิมพ์.."; }
-            60% { content: "กำลังพิมพ์..."; }
-            80%, 100% { content: "กำลังพิมพ์"; }
-        }
-        
-        #input-form { 
-            display: flex; 
-            gap: 10px;
-            margin-top: auto;
-        }
-        
-        #input { 
-            flex: 1; 
-            padding: 15px 20px; 
-            font-size: 1em;
-            border: 2px solid #1976d2;
-            border-radius: 25px;
-            background: rgba(255, 255, 255, 0.95);
-            transition: all 0.3s ease;
-        }
-        
-        #input:focus {
-            outline: none;
-            border-color: #0d47a1;
-            box-shadow: 0 0 10px rgba(13, 71, 161, 0.18);
-        }
-        
-        #send { 
-            padding: 15px 25px; 
-            font-size: 1em;
-            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.18);
-        }
-        
-        #send:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(13, 71, 161, 0.22);
-        }
-        
-        #context-input { 
-            width: 100%; 
-            height: 200px; 
-            margin-bottom: 15px; 
-            resize: vertical;
-            padding: 15px;
-            border: 2px solid #1976d2;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.9);
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-        
-        #context-input:focus {
-            outline: none;
-            border-color: #0d47a1;
-            box-shadow: 0 0 10px rgba(13, 71, 161, 0.18);
-        }
-        
-        #clear-context {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #1976d2 0%, #90caf9 100%);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-        }
-        
-        #clear-context:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.13);
-        }
-        
-        #token-info { 
-            margin-top: 20px; 
-            padding: 15px; 
-            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-            border-radius: 10px;
-            border: 1px solid #1976d2;
-            text-align: center;
-        }
-        
-        .label { 
-            font-weight: bold; 
-            margin-bottom: 8px;
-            color: #0d47a1;
-            font-size: 0.9em;
-        }
-        
-        #token-count {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #1976d2;
-        }
-        
-        #action-buttons {
-            margin-top: 15px;
-            display: flex;
-            gap: 10px;
-        }
-        
-        .action-btn {
-            flex: 1;
-            padding: 12px 16px;
-            background: linear-gradient(135deg, #1976d2 0%, #90caf9 100%);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            font-size: 0.9em;
-        }
-        
-        .action-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.13);
-        }
-        
-        #reset-chat {
-            background: linear-gradient(135deg, #1976d2 0%, #90caf9 100%);
-        }
-        
-        #save-chat {
-            background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
-            color: white;
-        }
-        
-        /* Scrollbar styling */
-        #messages::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        #messages::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-        }
-        
-        #messages::-webkit-scrollbar-thumb {
-            background: #1976d2;
-            border-radius: 4px;
-        }
-        
-        #messages::-webkit-scrollbar-thumb:hover {
-            background: #0d47a1;
-        }
-        
-        /* Responsive design */
-        @media (max-width: 900px) {
-            .container {
-                flex-direction: column;
-                height: auto;
-            }
-            #chatbox, #context-panel {
-                max-width: 100%;
-                flex-basis: 100%;
-            }
-        }
-
-        /* Mobile-specific: stack panels, full width, adjust paddings */
-        @media (max-width: 600px) {
-            body {
-                padding: 0;
-            }
-            .container {
-                flex-direction: column;
-                gap: 0;
-                height: auto;
-                max-width: 100vw;
-            }
-            #chatbox, #context-panel {
-                max-width: 100vw;
-                min-width: 0;
-                border-radius: 0;
-                box-shadow: none;
-                padding: 0;
-                border-width: 1px 0 1px 0;
-            }
-            #chatbox {
-                min-height: 320px;
-                width: 100vw;
-                margin: 0;
-                padding: 10px 0 16px 0;
-            }
-            #context-panel {
-                min-height: 220px;
-                max-height: unset;
-                height: auto;
-                width: 100vw;
-                margin: 0;
-                padding: 10px 0 16px 0;
-            }
-            h2, h3 {
-                font-size: 1.1em;
-                margin-bottom: 10px;
-            }
-            #messages {
-                min-height: 120px;
-                max-height: 250px;
-                padding: 8px 8px 8px 8px;
-                font-size: 0.98em;
-            }
-            .msg {
-                font-size: 0.98em;
-                padding: 8px 10px;
-                border-radius: 8px;
-            }
-            #input-form {
-                gap: 4px;
-            }
-            #input {
-                padding: 10px 12px;
-                font-size: 1em;
-                border-radius: 18px;
-            }
-            #send {
-                padding: 10px 16px;
-                font-size: 1em;
-                border-radius: 18px;
-            }
-            #token-info {
-                padding: 8px;
-                font-size: 0.95em;
-            }
-            .action-btn, .small-popup-btn, .small-update-btn, .car-popup-btn {
-                font-size: 0.95em;
-                padding: 8px 8px;
-                min-width: unset;
-            }
-            #financial-tables {
-                max-height: 120px;
-                font-size: 0.95em;
-            }
-            .fin-table th, .fin-table td {
-                padding: 6px 6px;
-                font-size: 0.95em;
-            }
-            .modal-content {
-                padding: 10px 2vw 10px 2vw;
-                max-width: 98vw;
-            }
-        }
-
-        .fin-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 16px;
-            background: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            font-size: 0.98em;
-            box-shadow: 0 2px 8px rgba(13,71,161,0.07);
-        }
-        .fin-table th, .fin-table td {
-            border: 1px solid #bbdefb;
-            padding: 8px 12px;
-            text-align: left;
-        }
-        .fin-table th {
-            background: #1976d2;
-            color: #fff;
-            font-weight: bold;
-        }
-        .fin-table tr:nth-child(even) td {
-            background: #F7F5F0;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: auto;
-            background: rgba(13, 71, 161, 0.10);
-        }
-        .modal-content {
-            background: #fff;
-            margin: 60px auto;
-            padding: 30px 30px 20px 30px;
-            border: 2px solid #1976d2;
-            border-radius: 16px;
-            width: 90%;
-            max-width: 700px;
-            box-shadow: 0 8px 32px rgba(13, 71, 161, 0.13);
-            position: relative;
-            max-height: 80vh;
-            overflow: auto;
-        }
-        .close-modal {
-            color: #1976d2;
-            position: absolute;
-            top: 12px;
-            right: 24px;
-            font-size: 2em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .close-modal:hover {
-            color: #0d47a1;
-        }
-        #modal-table-content {
-            overflow: auto;
-            max-height: 60vh;
-        }
-        .small-popup-btn {
-            background: #fff;
-            border: 1.5px solid #1976d2;
-            color: #0d47a1;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(13,71,161,0.07);
-            min-width: unset;
-            padding: 6px 12px;
-            font-size: 0.9em;
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .small-popup-btn:hover {
-            background: #bbdefb;
-            border-color: #0d47a1;
-        }
-        #financial-tables { position: relative; }
-        .small-update-btn {
-            padding: 6px 14px;
-            font-size: 0.9em;
-            min-width: unset;
-            border-radius: 6px;
-            background: #fff;
-            border: 1.5px solid #1976d2;
-            color: #0d47a1;
-            box-shadow: 0 2px 8px rgba(13,71,161,0.07);
-        }
-        .small-update-btn:hover {
-            background: #bbdefb;
-            border-color: #0d47a1;
-        }
-        .car-popup-btn {
-            background: #fff;
-            border: 1.5px solid #1976d2;
-            color: #0d47a1;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(13,71,161,0.07);
-            min-width: unset;
-            padding: 6px 10px;
-            font-size: 0.9em;
-            position: absolute;
-            bottom: 8px;
-            right: 48px;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .car-popup-btn:hover {
-            background: #bbdefb;
-            border-color: #0d47a1;
-        }
-        .fin-table th {
-            background: #1976d2 !important;
-            color: #fff !important;
-            font-weight: bold;
-        }
-        .modal-content {
-            width: 70vw !important;
-            max-width: 70vw !important;
-            min-width: 320px;
-        }
-        #upload-form input[type="file"], #upload-form button {
-            height: 36px;
-            font-size: 1em;
-            padding: 0 14px;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-        #upload-form button {
-            min-width: 110px;
-        }
-        #upload-form {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        #upload-status {
-            margin-bottom: 8px;
-        }
-        .section-separator {
-            border: none;
-            border-top: 2px solid #bbdefb;
-            margin: 12px 0 18px 0;
-        }
-        #budget-file-select, #load-budget-file, #random-financial {
-            height: 36px !important;
-            font-size: 1em;
-            border-radius: 6px;
-            padding: 0 12px;
-            box-sizing: border-box;
-        }
-        .action-btn, .small-update-btn, .small-popup-btn {
-            height: 36px !important;
-            font-size: 1em;
-            border-radius: 6px;
-            padding: 0 14px;
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
-        <div id="chatbox">
-            <h2>นักวิเคราะห์ทางการเงิน AI</h2>
-            <div id="messages"></div>
+
+        <div id="chatbox" class="card position-relative">
+            <!-- Bot avatar in upper right -->
+            <div id="bot-avatar-container" style="position:absolute; top:18px; right:18px; width:96px; height:96px; z-index:2;">
+                <img id="bot-avatar-img" src="/static/Robot-Avatar.png" alt="Bot Avatar" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10);">
+                <video id="bot-avatar-video" src="/static/Robot-Avatar-anime.mp4" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10); display:none;" muted loop></video>
+            </div>
+            
+            <h2 class="card-title" style="margin-right:70px;">นักวิเคราะห์ทางการเงิน AI</h2>
+            <div id="messages" class="card-body"></div>
 
             <!-- Modal for AI message -->
-            <div id="ai-message-modal" class="modal" style="display:none;">
+            <div id="ai-message-modal" class="modal card-text text-primary" style="display:none;">
               <div class="modal-content">
                 <span class="close-ai-message-modal" style="position:absolute; top:12px; right:24px; font-size:2em; font-weight:bold; cursor:pointer;">&times;</span>
                 <h3 style="color:#102820; margin-bottom:12px;">ข้อความล่าสุดจาก AI</h3>
-                <div id="ai-message-modal-content" style="background:#F7F5F0; color:#102820; border-radius:8px; padding:16px; font-size:1em; max-height:50vh; overflow:auto;"></div>
+                <!-- <div id="ai-message-modal-content" style="background:#F7F5F0; color:#102820; border-radius:8px; padding:16px; font-size:1em; max-height:50vh; overflow:auto;"></div> -->
+                <div id="ai-message-modal-content" class="card bg-info"></div>
               </div>
             </div>
-            <form id="input-form">
-                <input id="input" autocomplete="off" placeholder="ถามเกี่ยวกับการเงิน บัญชี หรืองบการเงิน..." required />
-                <button id="send" type="submit">ส่ง</button>
-            </form>
-            <div id="faq-buttons" style="display:flex; gap:10px; margin:12px 0 0 0; justify-content:center;">
-                <button class="action-btn faq-btn" type="button" style="display:none;"></button>
-                <button class="action-btn faq-btn" type="button" style="display:none;"></button>
-                <button class="action-btn faq-btn" type="button" style="display:none;"></button>
-            </div>
-            <div id="token-info">
-                <div class="label">Tokens ที่ใช้ไป:</div>
+
+            <form id="input-form" class="row g-1">
+                <div class="col-7">
+                    <input id="input" class="form-control form-control-sm h-100" autocomplete="off" placeholder="ถามเกี่ยวกับการเงิน บัญชี หรืองบการเงิน..." required />
+                </div>
+                <div class="col-1">
+                    <button id="send" type="submit" class="btn btn-info">ส่ง</button>
+                </div>
+                <div id="token-info" class=" col-2 card-text text-secondary">
+                    <div class="label">Tokens ที่ใช้ไป:</div>
                 <div id="token-count">0</div>
             </div>
-            <div id="action-buttons">
-                <button id="reset-chat" class="action-btn">รีเซ็ตการคุย</button>
-                <button id="save-chat" class="action-btn">เซฟการคุย (.txt)</button>
+            </form>
+
+
+
+            <div id="faq-buttons" style="display:flex; gap:10px; margin:12px 0 0 0; justify-content:center;">
+                <button class="btn btn-danger action-btn faq-btn" type="button" style="display:none;"></button>
+                <button class="action-btn faq-btn" type="button" style="display:none;"></button>
+                <button class="action-btn faq-btn" type="button" style="display:none;"></button>
+            </div>
+
+
+            <div id="action-buttons" class ="d-flex gap-2">
+                <button id="reset-chat" class="btn btn-dark action-btn">รีเซ็ตการคุย</button>
+                <button id="save-chat" class="btn btn-success action-btn ">เซฟการคุย (.txt)</button>
             </div>
         </div>
-        <div id="context-panel">
-            <h3>ข้อมูลเพิ่มเติม</h3>
-            <form id="upload-form" enctype="multipart/form-data" style="margin-bottom:10px; flex-direction:column; align-items:flex-start;">
+
+        <div id="context-panel" class="card">
+            <h3 class="card-title">ข้อมูลเพิ่มเติม</h3>
+            <!-- <form id="upload-form" enctype="multipart/form-data" style="margin-bottom:10px; flex-direction:column; align-items:flex-start;"> -->
+            <form id="upload-form" enctype="multipart/form-data" class="card-body d-flex flex-column gap-1">
                 <label for="file-upload" class="label" style="margin-bottom:4px;">แนบไฟล์งบการเงิน (xls, xlsx, pdf, csv):</label>
-                <div style="display:flex; gap:10px; width:100%;">
-                    <input type="file" id="file-upload" name="file" accept=".xls,.xlsx,.csv,.pdf" />
-                    <button type="submit" class="action-btn">อัปโหลดไฟล์</button>
+
+
+                <div class="row gap-1 w-100 align-items-center">
+                    <div class="col">
+                        <input type="file" id="file-upload" 
+                            name="file" accept=".xls,.xlsx,.csv,.pdf" 
+                            class="form-control"/>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">อัปโหลดไฟล์</button>
+                    </div>
                 </div>
+
+
             </form>
             <div id="upload-status" style="font-size:0.95em; color:#1976d2;"></div>
             <hr class="section-separator" />
@@ -612,7 +83,7 @@
             <div class="label">เลือกไฟล์ Budget_*.csv:</div>
             <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                 <select id="budget-file-select" style="flex:2; margin-bottom:0;"></select>
-                <button id="load-budget-file" class="action-btn" style="flex:1;">โหลดไฟล์นี้</button>
+                <button id="load-budget-file" class="btn btn-primary action-btn" style="flex:1;">โหลดไฟล์นี้</button>
 
             </div>
             <hr class="section-separator" />
@@ -624,20 +95,31 @@
             </button>
             <!-- Modal สำหรับแสดงตาราง -->
             <div id="table-modal" class="modal" style="display:none;">
-              <div class="modal-content" style="background:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); border:2px solid #1976d2; color:#0d47a1;">
-                <span class="close-modal" style="color:#1976d2;">&times;</span>
-                <h3 style="color:#1976d2; margin-bottom:12px;">Financial Statement</h3>
-                <div id="modal-table-tabs" style="display:flex; gap:8px; margin-bottom:12px;"></div>
-                <div id="modal-table-content" style="background:#ffffff; border-radius:8px; padding:16px; border:1.5px solid #1976d2;"></div>
-                <button id="close-modal-bottom" class="action-btn" style="position:absolute; right:30px; bottom:20px;">ปิด</button>
-              </div>
+                            <div class="modal-content bg-light border-primary" style="background:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); border:2px solid #1976d2; color:#0d47a1;">
+                                <span class="close-modal" style="color:#1976d2;">&times;</span>
+                                <h3 class="text-primary mb-3">Financial Statement</h3>
+                                <div id="modal-table-tabs" class="d-flex gap-2 mb-3"></div>
+                                <div id="modal-table-content" class="table-responsive p-2" style="background:#ffffff; border-radius:8px; border:1.5px solid #1976d2;">
+                                    <!-- Table will be injected here by JS. Example structure: -->
+                                    <!-- <table class="table table-bordered table-striped table-hover table-sm align-middle">
+                                                <thead class="table-primary">
+                                                    <tr><th>...</th></tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>...</td></tr>
+                                                </tbody>
+                                    </table> -->
+                                </div>
+                                <button id="close-modal-bottom" class="btn btn-primary action-btn position-absolute" style="right:30px; bottom:20px;">ปิด</button>
+                            </div>
             </div>
+
             <textarea id="context-input" placeholder="เช่น งบการเงิน ข้อมูลบริษัท หรือข้อความอื่นๆ..." style="display:none;"></textarea>
             <!-- ปุ่ม update ตารางและล้างข้อมูล -->
             <div style="display:flex; gap:8px; margin-top:8px;">
-                <button id="update-table" class="action-btn small-update-btn">Update ตาราง</button>
-                <button id="clear-context" class="action-btn" style="min-width:unset;">ล้างข้อมูล</button>
-                <button id="random-financial" class="action-btn" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px;">
+                <button id="update-table" class="btn btn-primary action-btn small-update-btn">Update ตาราง</button>
+                <button id="clear-context" class="btn btn-warning action-btn" style="min-width:unset;">ล้างข้อมูล</button>
+                <button id="random-financial" class="btn btn-info action-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#102820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
                         สุ่มงบการเงิน
                 </button>
@@ -665,6 +147,25 @@
     </div>
     
     <script>
+        // Avatar swap logic: alternate between image and video every 4 seconds
+        window.addEventListener('DOMContentLoaded', () => {
+            const img = document.getElementById('bot-avatar-img');
+            const vid = document.getElementById('bot-avatar-video');
+            let showVideo = false;
+            setInterval(() => {
+                showVideo = !showVideo;
+                if (showVideo) {
+                    img.style.display = 'none';
+                    vid.style.display = '';
+                    vid.currentTime = 0;
+                    vid.play();
+                } else {
+                    vid.pause();
+                    vid.style.display = 'none';
+                    img.style.display = '';
+                }
+            }, 4000);
+        });
         const form = document.getElementById('input-form');
         const input = document.getElementById('input');
         const messages = document.getElementById('messages');
@@ -760,26 +261,37 @@
 
             // Bubble
             const bubble = document.createElement('div');
-            bubble.className = sender === 'bot' ? 'bot-bubble' : 'user-bubble';
-            bubble.style.border = '2px solid #1976d2';
-            bubble.style.borderRadius = '14px';
-            bubble.style.background = sender === 'user' ? 'linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%)' : '#fff';
-            bubble.style.padding = '18px 22px';
+            // Use Bootstrap card and utility classes for bubble
+            bubble.className = sender === 'bot'
+                ? 'card shadow-sm border-primary bot-bubble mb-2'
+                : 'card shadow-sm border-info user-bubble mb-2';
+            bubble.style.borderRadius = '1rem';
             bubble.style.minWidth = '120px';
             bubble.style.maxWidth = '80vw';
             bubble.style.wordBreak = 'break-word';
             bubble.style.fontSize = '1em';
             bubble.style.boxShadow = '0 2px 12px 0 rgba(25, 118, 210, 0.10)';
+            bubble.style.padding = '';
+            // Card body for content
+            const cardBody = document.createElement('div');
+            cardBody.className = 'card-body px-3 py-2';
             if (isTyping) {
-                bubble.className += ' typing';
-                bubble.innerHTML = '<span class="typing-dots">กำลังพิมพ์...</span>';
+                bubble.classList.add('typing');
+                cardBody.innerHTML = '<span class="typing-dots">กำลังพิมพ์...</span>';
             } else {
                 if (sender === 'bot') {
-                    bubble.innerHTML = sanitizeAIHTML(text);
+                    cardBody.innerHTML = sanitizeAIHTML(text);
                 } else {
-                    bubble.innerHTML = text;
+                    cardBody.innerHTML = text;
                 }
             }
+            // Set background color for user/bot
+            if (sender === 'user') {
+                bubble.style.background = 'linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%)';
+            } else {
+                bubble.style.background = '#fff';
+            }
+            bubble.appendChild(cardBody);
 
             if (sender === 'user') {
                 // User: bubble left, icon right
@@ -1047,60 +559,39 @@
 
         function renderFinancialTables(data) {
             function formatNumber(val) {
-                // Format only if it's a number (not header or empty)
                 if (typeof val === 'string' && /^-?\d+(\.\d+)?$/.test(val)) {
                     return parseFloat(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 }
                 return val;
             }
+            function renderBootstrapTable(tableData, tableId, label) {
+                let html = `<div class="label">${label}</div>`;
+                html += `<div class="table-responsive"><table class="table table-bordered table-striped table-hover table-sm align-middle" id="${tableId}">`;
+                tableData.forEach((row, ridx) => {
+                    if (ridx === 0) {
+                        html += '<thead class="table-primary"><tr>' + row.map(cell => `<th contenteditable="true">${cell}</th>`).join('') + '</tr></thead><tbody>';
+                    } else {
+                        html += '<tr>' + row.map(cell => `<td contenteditable="true">${formatNumber(cell)}</td>`).join('') + '</tr>';
+                    }
+                });
+                html += '</tbody></table></div>';
+                return html;
+            }
             let html = '';
             if (data.income_statement) {
-                html += '<div class="label">งบกำไรขาดทุน</div>';
-                html += '<table class="fin-table" id="income-table">';
-                data.income_statement.forEach((row, ridx) => {
-                    html += '<tr>' + row.map((cell, cidx) => {
-                        if (ridx === 0) {
-                            return `<th contenteditable="true">${cell}</th>`;
-                        } else {
-                            return `<td contenteditable="true">${formatNumber(cell)}</td>`;
-                        }
-                    }).join('') + '</tr>';
-                });
-                html += '</table>';
+                html += renderBootstrapTable(data.income_statement, 'income-table', 'งบกำไรขาดทุน');
             }
             if (data.balance_sheet) {
-                html += '<div class="label">งบดุล</div>';
-                html += '<table class="fin-table" id="balance-table">';
-                data.balance_sheet.forEach((row, ridx) => {
-                    html += '<tr>' + row.map((cell, cidx) => {
-                        if (ridx === 0) {
-                            return `<th contenteditable="true">${cell}</th>`;
-                        } else {
-                            return `<td contenteditable="true">${formatNumber(cell)}</td>`;
-                        }
-                    }).join('') + '</tr>';
-                });
-                html += '</table>';
+                html += renderBootstrapTable(data.balance_sheet, 'balance-table', 'งบดุล');
             }
             if (data.cashflow) {
-                html += '<div class="label">งบกระแสเงินสด</div>';
-                html += '<table class="fin-table" id="cashflow-table">';
-                data.cashflow.forEach((row, ridx) => {
-                    html += '<tr>' + row.map((cell, cidx) => {
-                        if (ridx === 0) {
-                            return `<th contenteditable="true">${cell}</th>`;
-                        } else {
-                            return `<td contenteditable="true">${formatNumber(cell)}</td>`;
-                        }
-                    }).join('') + '</tr>';
-                });
-                html += '</table>';
+                html += renderBootstrapTable(data.cashflow, 'cashflow-table', 'งบกระแสเงินสด');
             }
             financialTables.innerHTML = html;
             contextInput.value = JSON.stringify(data, null, 2);
             syncTableToTextarea();
             // Show modal with tabs after rendering
-            showFinancialModalWithTabs(data);
+            showFinancialModalWithTabs(data, renderBootstrapTable);
             tableModal.style.display = 'block';
         }
 
@@ -1386,13 +877,14 @@
         function showFinancialModalWithTabs(data) {
             // Tab order and English labels
             const tabOrder = [
-                { key: 'balance_sheet', label: 'Balance Sheet' },
-                { key: 'income_statement', label: 'Income Statement' },
-                { key: 'cashflow', label: 'Cashflow' }
+                { key: 'balance_sheet', label: 'Balance Sheet', th: 'งบดุล' },
+                { key: 'income_statement', label: 'Income Statement', th: 'งบกำไรขาดทุน' },
+                { key: 'cashflow', label: 'Cashflow', th: 'งบกระแสเงินสด' }
             ];
             const tabsDiv = document.getElementById('modal-table-tabs');
             tabsDiv.innerHTML = '';
             const tabs = tabOrder.filter(tab => data[tab.key]);
+            // Add main tabs for each statement
             tabs.forEach((tab, idx) => {
                 const btn = document.createElement('button');
                 btn.textContent = tab.label;
@@ -1401,24 +893,92 @@
                 btn.onclick = () => {
                     tabsDiv.querySelectorAll('button').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    showTableInModal(tab.key, data[tab.key]);
+                    showTableOrGraph(tab.key, data[tab.key], tab.th);
                 };
                 tabsDiv.appendChild(btn);
             });
-            if (tabs.length > 0) showTableInModal(tabs[0].key, data[tabs[0].key]);
+            // Add toggle tabs for Table/Graph
+            const toggleDiv = document.createElement('div');
+            toggleDiv.style.display = 'inline-flex';
+            toggleDiv.style.gap = '6px';
+            toggleDiv.style.marginLeft = '18px';
+            ['Table', 'Graph'].forEach((type, idx) => {
+                const tBtn = document.createElement('button');
+                tBtn.textContent = type;
+                tBtn.className = 'action-btn table-graph-toggle' + (idx === 0 ? ' active' : '');
+                tBtn.onclick = () => {
+                    document.querySelectorAll('.table-graph-toggle').forEach(b => b.classList.remove('active'));
+                    tBtn.classList.add('active');
+                    // Re-show current tab with selected type
+                    const activeTab = tabsDiv.querySelector('button.active');
+                    if (activeTab) {
+                        const tabKey = tabs[tabsDiv.querySelectorAll('button').length-1].key;
+                        showTableOrGraph(tabKey, data[tabKey], tabs.find(t=>t.key===tabKey).th, type);
+                    }
+                };
+                toggleDiv.appendChild(tBtn);
+            });
+            tabsDiv.appendChild(toggleDiv);
+            if (tabs.length > 0) showTableOrGraph(tabs[0].key, data[tabs[0].key], tabs[0].th, 'Table');
         }
-        function showTableInModal(key, tableData) {
+        // Show either table or graph in modal
+        function showTableOrGraph(key, tableData, label, type='Table') {
             let html = '';
-            if (Array.isArray(tableData)) {
-                html += '<table class="fin-table">';
-                tableData.forEach(row => {
-                    html += '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>';
-                });
-                html += '</table>';
-            } else {
-                html = '<pre>' + JSON.stringify(tableData, null, 2) + '</pre>';
+            if (type === 'Table' || !window.Plotly) {
+                if (Array.isArray(tableData)) {
+                    html = `<div class="table-responsive"><table class="table table-bordered table-striped table-hover table-sm align-middle">`;
+                    tableData.forEach((row, ridx) => {
+                        if (ridx === 0) {
+                            html += '<thead class="table-primary"><tr>' + row.map(cell => `<th>${cell}</th>`).join('') + '</tr></thead><tbody>';
+                        } else {
+                            html += '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>';
+                        }
+                    });
+                    html += '</tbody></table></div>';
+                } else {
+                    html = '<pre>' + JSON.stringify(tableData, null, 2) + '</pre>';
+                }
+                document.getElementById('modal-table-content').innerHTML = html;
+            } else if (type === 'Graph') {
+                // Render Plotly bar chart for balance_sheet or income_statement
+                let plotDiv = document.createElement('div');
+                plotDiv.id = 'plotly-chart';
+                plotDiv.style.height = '400px';
+                document.getElementById('modal-table-content').innerHTML = '';
+                document.getElementById('modal-table-content').appendChild(plotDiv);
+                // Prepare data
+                if (Array.isArray(tableData) && tableData.length > 1) {
+                    let header = tableData[0];
+                    let rows = tableData.slice(1);
+                    let years = [];
+                    let values = [];
+                    // Assume first column is item, rest are years
+                    if (header.length > 2) {
+                        years = header.slice(1);
+                        rows.forEach(row => {
+                            let item = row[0];
+                            let vals = row.slice(1).map(v => parseFloat(v.replace(/,/g,'')) || 0);
+                            values.push({item, vals});
+                        });
+                        let data = values.map(v => ({
+                            x: years,
+                            y: v.vals,
+                            name: v.item,
+                            type: 'bar'
+                        }));
+                        window.Plotly.newPlot('plotly-chart', data, {
+                            barmode: 'group',
+                            title: label,
+                            xaxis: {title: 'ปี'},
+                            yaxis: {title: 'จำนวนเงิน'}
+                        });
+                    } else {
+                        plotDiv.innerHTML = '<div class="text-danger">ไม่พบข้อมูลปีในตาราง</div>';
+                    }
+                } else {
+                    plotDiv.innerHTML = '<div class="text-danger">ไม่มีข้อมูลสำหรับกราฟ</div>';
+                }
             }
-            document.getElementById('modal-table-content').innerHTML = html;
         }
 
         // 1. Add the Save JSON button in context-panel, above or near the table section
