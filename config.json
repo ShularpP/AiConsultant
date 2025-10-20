@@ -1,5 +1,5 @@
 {
   "provider": "openai",
-  "openai_api_key": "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",
+  "openai_api_key": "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",
   "openai_model": "gpt-4o"
 } 

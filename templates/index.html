@@ -11,13 +11,17 @@
 
         <div id="chatbox" class="card position-relative">
             <!-- Bot avatar in upper right -->
-            <div id="bot-avatar-container" style="position:absolute; top:18px; right:18px; width:96px; height:96px; z-index:2;">
-                <img id="bot-avatar-img" src="/static/Robot-Avatar.png" alt="Bot Avatar" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10);">
-                <video id="bot-avatar-video" src="/static/Robot-Avatar-anime.mp4" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10); display:none;" muted loop></video>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="card-title" style="margin: 0;">นักวิเคราะห์ทางการเงิน AI</h2>
+                
+                <div id="bot-avatar-container" style="height:98px;">
+                    <img id="bot-avatar-img" src="/static/Robot-Avatar.png" alt="Bot Avatar" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10);">
+                    <video id="bot-avatar-video" src="/static/Robot-Avatar-anime.mp4" style="width:96px; height:96px; object-fit:cover; border-radius:50%; border:2px solid #1976d2; background:#fff; box-shadow:0 2px 8px rgba(25,118,210,0.10); display:none;" muted loop></video>
+                </div>
+                
             </div>
-            
-            <h2 class="card-title" style="margin-right:70px;">นักวิเคราะห์ทางการเงิน AI</h2>
-            <div id="messages" class="card-body"></div>
+            <div id="messages" class="card-body"></div>   <!-- ส่วนสำหรับแสดงข้อความแชท -->           
+
 
             <!-- Modal for AI message -->
             <div id="ai-message-modal" class="modal card-text text-primary" style="display:none;">
