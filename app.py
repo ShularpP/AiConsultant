@@ -1,7 +1,7 @@
 import json
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from langchain_community.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -24,6 +24,7 @@ with open('config.json', 'r', encoding='utf-8') as f:
     config = json.load(f)
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # สร้างโฟลเดอร์ templates ถ้ายังไม่มี
 if not os.path.exists('templates'):
@@ -141,8 +142,8 @@ Use the appropriate framework for the user query:
             messages.append(HumanMessage(content=f"ข้อมูลงบการเงิน: {request.context}"))
         # เพิ่มข้อความใหม่
         messages.append(HumanMessage(content=request.message))
-        llm = ChatOpenAI(openai_api_key=api_key, model_name=model)
-        response = llm(messages)
+        llm = ChatOpenAI(openai_api_key=api_key, model=model)
+        response = llm.invoke(messages)
         # --- Split response into <thinking>, <output>, <FAQ> ---
         def extract_tag(text, tag):
             match = re.search(rf'<{tag}>([\s\S]*?)<\/{tag}>', text)
