@@ -1,5 +1,5 @@
 {
   "provider": "openai",
-  "openai_api_key": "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",
+  "openai_api_key": "SecretKeyHere",
   "openai_model": "gpt-4o"
 } 
